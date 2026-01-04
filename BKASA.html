@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BAKASA</title>
+  <style>
+    :root{
+      --bg:#0f1320;
+      --surface:#171b2e;
+      --accent:#7c5cff;
+      --accent-2:#29c9b7;
+      --text:#e6e9f0;
+      --muted:#aab0c0;
+      --red:#ff476f;
+      --green:#36d879;
+      --border:#262c45;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:radial-gradient(1200px 600px at 20% -10%, #1b2040, var(--bg));
+      color:var(--text);
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      line-height:1.5;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+    header{
+      width:100%;
+      padding:24px 20px 8px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      user-select:none;
+    }
+    .logo svg{height:40px;width:auto;filter:drop-shadow(0 6px 14px rgba(124,92,255,0.3))}
+    .logo .wordmark{
+      font-weight:800;
+      letter-spacing:0.06em;
+      font-size:28px;
+      background:linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .container{
+      width:100%;
+      max-width:980px;
+      padding:20px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:20px;
+      box-shadow:0 20px 50px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    h2{
+      margin:0 0 12px;
+      font-size:22px;
+      font-weight:700;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+    @media (max-width:860px){ .grid{grid-template-columns:1fr} }
+
+    .field{display:flex;flex-direction:column;gap:8px}
+    .label{font-weight:600;color:var(--muted);font-size:13px}
+    select, input[type="text"], input[type="number"]{
+      background:#0c1020;
+      color:var(--text);
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:10px 12px;
+      font-size:14px;
+      outline:none;
+    }
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    button{
+      background:var(--accent);
+      color:white;
+      border:none;
+      border-radius:12px;
+      padding:10px 14px;
+      font-weight:700;
+      font-size:14px;
+      cursor:pointer;
+      transition:.15s ease;
+    }
+    button:disabled{opacity:.5;cursor:not-allowed}
+    button.secondary{
+      background:#0c1020;
+      border:1px solid var(--border);
+      color:var(--text);
+    }
+    button.ghost{
+      background:transparent;
+      border:1px dashed var(--border);
+      color:var(--muted);
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background:#0c1020;
+      font-size:13px;
+    }
+    .list{
+      display:flex;flex-direction:column;gap:8px;margin-top:8px
+    }
+    .player-pill{
+      display:flex;justify-content:space-between;align-items:center;
+      gap:10px;padding:10px 12px;border:1px solid var(--border);
+      border-radius:12px;background:#0c1020
+    }
+    .player-pill .name{font-weight:600}
+    .remove{background:transparent;border:none;color:#ff617f;cursor:pointer;font-weight:700}
+    .footer-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+
+    .center-panel{
+      max-width:720px;margin:20px auto 0
+    }
+    .result-item{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:8px;padding:10px 12px;border:1px solid var(--border);
+      background:#0c1020;border-radius:12px
+    }
+    .copy{
+      background:var(--accent-2);color:#032a27
+    }
+    .role-crew{color:var(--green);font-weight:700}
+    .role-imposter{color:var(--red);font-weight:700}
+
+    .table{width:100%;border-collapse:collapse;margin-top:14px}
+    .table th, .table td{border-bottom:1px solid var(--border);padding:10px;text-align:left}
+    .table th{color:var(--muted);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+
+    /* Card page */
+    .card-page{
+      max-width:640px;margin:40px auto;padding:24px;
+      border:1px solid var(--border);border-radius:18px;background:#0c1020
+    }
+    .badge{display:inline-block;border-radius:999px;padding:6px 10px;font-weight:800;font-size:12px;letter-spacing:.08em}
+    .badge.green{background:rgba(54,216,121,.14);color:var(--green);border:1px solid rgba(54,216,121,.5)}
+    .badge.red{background:rgba(255,71,111,.14);color:var(--red);border:1px solid rgba(255,71,111,.5)}
+    .word{
+      margin-top:14px;font-size:22px;font-weight:800;letter-spacing:.02em
+    }
+    .muted{color:var(--muted)}
+    .spacer{height:10px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" title="BAKASA">
+      <!-- Minimal mask icon + spark -->
+      <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#7c5cff"/>
+            <stop offset="1" stop-color="#29c9b7"/>
+          </linearGradient>
+        </defs>
+        <!-- mask -->
+        <path d="M15 12c8-4 20-4 28 0 3 1 5 7 2 10-5 6-25 6-30 0-3-3-1-9 2-10z" fill="url(#g1)" opacity=".95"/>
+        <circle cx="23" cy="18" r="3" fill="#0f1320"/>
+        <circle cx="35" cy="18" r="3" fill="#0f1320"/>
+        <!-- spark -->
+        <circle cx="55" cy="8" r="2.5" fill="#29c9b7"/>
+      </svg>
+      <div class="wordmark">BAKASA</div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="lobby" class="card">
+      <h2>Game setup</h2>
+      <div class="grid">
+        <div class="field">
+          <div class="label">Category</div>
+          <select id="category">
+            <option value="Animals">Animals</option>
+            <option value="Jobs">Jobs</option>
+            <option value="Daily Items">Daily Items</option>
+            <option value="Marvel Superheroes">Marvel Superheroes</option>
+            <option value="Countries">Countries</option>
+            <option value="Food and Drinks">Food and Drinks</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="label">Imposters (1–3)</div>
+          <input type="number" id="imposters" min="1" max="3" value="1" />
+        </div>
+
+        <div class="field">
+          <div class="label">Add player nickname</div>
+          <div class="row">
+            <input type="text" id="nickname" placeholder="Type nickname and press Add" />
+            <button id="addPlayer">Add</button>
+            <span class="pill" id="countPill">Players: 0 (min 3, max 16)</span>
+          </div>
+          <div class="list" id="playersList"></div>
+        </div>
+
+        <div class="field">
+          <div class="label">Rules</div>
+          <div class="pill">3–16 players</div>
+          <div class="pill">Words show bilingual (Arabic — English)</div>
+          <div class="pill">Imposters see IMPOSTER (red)</div>
+        </div>
+      </div>
+
+      <div class="footer-actions">
+        <button class="secondary" id="clearPlayers">Clear players</button>
+        <button id="startGame" disabled>Start game</button>
+      </div>
+    </div>
+
+    <div id="results" class="card center-panel" style="display:none">
+      <h2>Share cards</h2>
+      <div id="resultList" class="list"></div>
+
+      <div class="footer-actions">
+        <button class="secondary" id="revealRoles">Reveal roles</button>
+        <button id="endGame">End game</button>
+      </div>
+
+      <table class="table" id="rolesTable" style="display:none">
+        <thead>
+          <tr>
+            <th>Player</th>
+            <th>Role</th>
+            <th>Word (Arabic — English)</th>
+          </tr>
+        </thead>
+        <tbody id="rolesBody"></tbody>
+      </table>
+    </div>
+
+    <div id="cardPage" style="display:none">
+      <div class="card-page">
+        <h2>Private card</h2>
+        <div id="cardMeta" class="muted"></div>
+        <div class="spacer"></div>
+        <div id="roleBadge"></div>
+        <div id="wordArea" class="word"></div>
+        <div class="spacer"></div>
+        <button class="secondary" onclick="window.location.hash='';window.location.search='';window.location.reload()">Back to lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // -----------------------------
+    // Data: 50 bilingual words per category (Arabic — English)
+    // -----------------------------
+    const WORDS = {
+      "Animals": [
+        {ar:"أسد",en:"Lion"},{ar:"نمر",en:"Tiger"},{ar:"فهد",en:"Leopard"},{ar:"دب",en:"Bear"},{ar:"ذئب",en:"Wolf"},
+        {ar:"ثعلب",en:"Fox"},{ar:"كلب",en:"Dog"},{ar:"قط",en:"Cat"},{ar:"فيل",en:"Elephant"},{ar:"زرافة",en:"Giraffe"},
+        {ar:"غزال",en:"Gazelle"},{ar:"حصان",en:"Horse"},{ar:"حمار",en:"Donkey"},{ar:"جمل",en:"Camel"},{ar:"وحيد القرن",en:"Rhinoceros"},
+        {ar:"فرس النهر",en:"Hippopotamus"},{ar:"قرد",en:"Monkey"},{ar:"شمبانزي",en:"Chimpanzee"},{ar:"غوريلا",en:"Gorilla"},{ar:"باندا",en:"Panda"},
+        {ar:"كوالا",en:"Koala"},{ar:"كنغر",en:"Kangaroo"},{ar:"دلفين",en:"Dolphin"},{ar:"حوت",en:"Whale"},{ar:"قرش",en:"Shark"},
+        {ar:"أخطبوط",en:"Octopus"},{ar:"سلحفاة",en:"Turtle"},{ar:"تمساح",en:"Crocodile"},{ar:"طائر",en:"Bird"},{ar:"نسر",en:"Eagle"},
+        {ar:"صقر",en:"Falcon"},{ar:"بومة",en:"Owl"},{ar:"بطريق",en:"Penguin"},{ar:"بط",en:"Duck"},{ar:"إوز",en:"Goose"},
+        {ar:"دجاجة",en:"Chicken"},{ar:"ديك",en:"Rooster"},{ar:"ديك رومي",en:"Turkey"},{ar:"أرنب",en:"Rabbit"},{ar:"فأر",en:"Mouse"},
+        {ar:"جرذ",en:"Rat"},{ar:"خنزير",en:"Pig"},{ar:"ماعز",en:"Goat"},{ar:"خروف",en:"Sheep"},{ar:"بقرة",en:"Cow"},
+        {ar:"جاموس",en:"Buffalo"},{ar:"نمس",en:"Weasel"},{ar:"قندس",en:"Beaver"},{ar:"غرير",en:"Badger"},{ar:"ثور",en:"Bull"}
+      ],
+      "Jobs": [
+        {ar:"طبيب",en:"Doctor"},{ar:"مهندس",en:"Engineer"},{ar:"معلم",en:"Teacher"},{ar:"مبرمج",en:"Programmer"},{ar:"محاسب",en:"Accountant"},
+        {ar:"محامي",en:"Lawyer"},{ar:"ممرض",en:"Nurse"},{ar:"سائق",en:"Driver"},{ar:"طباخ",en:"Chef"},{ar:"نادل",en:"Waiter"},
+        {ar:"ميكانيكي",en:"Mechanic"},{ar:"كهربائي",en:"Electrician"},{ar:"صيدلي",en:"Pharmacist"},{ar:"مدير",en:"Manager"},{ar:"مصمم",en:"Designer"},
+        {ar:"صحفي",en:"Journalist"},{ar:"طيار",en:"Pilot"},{ar:"مضيف جوي",en:"Flight Attendant"},{ar:"عامل بناء",en:"Construction Worker"},{ar:"شرطي",en:"Police Officer"},
+        {ar:"جندي",en:"Soldier"},{ar:"فنان",en:"Artist"},{ar:"مغني",en:"Singer"},{ar:"ممثل",en:"Actor"},{ar:"مزارع",en:"Farmer"},
+        {ar:"بائع",en:"Salesperson"},{ar:"عالم",en:"Scientist"},{ar:"باحث",en:"Researcher"},{ar:"مصوّر",en:"Photographer"},{ar:"مترجم",en:"Translator"},
+        {ar:"كاتب",en:"Writer"},{ar:"أمين مكتبة",en:"Librarian"},{ar:"رجل إطفاء",en:"Firefighter"},{ar:"سباك",en:"Plumber"},{ar:"لحّام",en:"Welder"},
+        {ar:"نجّار",en:"Carpenter"},{ar:"خبير تسويق",en:"Marketer"},{ar:"رائد أعمال",en:"Entrepreneur"},{ar:"مدرب",en:"Trainer"},{ar:"مدرب رياضي",en:"Coach"},
+        {ar:"محلل",en:"Analyst"},{ar:"مطوّر ويب",en:"Web Developer"},{ar:"مصمم جرافيك",en:"Graphic Designer"},{ar:"مدير منتج",en:"Product Manager"},{ar:"مدير مشروع",en:"Project Manager"},
+        {ar:"مدير موارد بشرية",en:"HR Manager"},{ar:"مستشار",en:"Consultant"},{ar:"مشرف",en:"Supervisor"},{ar:"مهندس معماري",en:"Architect"},{ar:"أخصائي اجتماعي",en:"Social Worker"}
+      ],
+      "Daily Items": [
+        {ar:"هاتف",en:"Phone"},{ar:"كمبيوتر",en:"Computer"},{ar:"لوحة مفاتيح",en:"Keyboard"},{ar:"فأرة",en:"Mouse"},{ar:"شاشة",en:"Monitor"},
+        {ar:"كرسي",en:"Chair"},{ar:"طاولة",en:"Table"},{ar:"قلم",en:"Pen"},{ar:"قلم رصاص",en:"Pencil"},{ar:"دفتر",en:"Notebook"},
+        {ar:"كتاب",en:"Book"},{ar:"حقيبة",en:"Bag"},{ar:"محفظة",en:"Wallet"},{ar:"مفتاح",en:"Key"},{ar:"نظارة",en:"Glasses"},
+        {ar:"ساعة",en:"Watch"},{ar:"زجاجة",en:"Bottle"},{ar:"كوب",en:"Cup"},{ar:"ملعقة",en:"Spoon"},{ar:"شوكة",en:"Fork"},
+        {ar:"سكين",en:"Knife"},{ar:"طبق",en:"Plate"},{ar:"مصباح",en:"Lamp"},{ar:"بطارية",en:"Battery"},{ar:"شاحن",en:"Charger"},
+        {ar:"سماعات",en:"Headphones"},{ar:"مكبر صوت",en:"Speaker"},{ar:"تلفاز",en:"TV"},{ar:"ريموت",en:"Remote"},{ar:"مروحة",en:"Fan"},
+        {ar:"مكواة",en:"Iron"},{ar:"ثلاجة",en:"Fridge"},{ar:"فرن",en:"Oven"},{ar:"ميكروويف",en:"Microwave"},{ar:"غسالة",en:"Washer"},
+        {ar:"مجفف",en:"Dryer"},{ar:"مرآة",en:"Mirror"},{ar:"منشفة",en:"Towel"},{ar:"صابون",en:"Soap"},{ar:"معجون أسنان",en:"Toothpaste"},
+        {ar:"فرشاة أسنان",en:"Toothbrush"},{ar:"شامبو",en:"Shampoo"},{ar:"مشط",en:"Comb"},{ar:"دفتر ملاحظات",en:"Notepad"},{ar:"مظلة",en:"Umbrella"},
+        {ar:"حذاء",en:"Shoe"},{ar:"جورب",en:"Sock"},{ar:"معطف",en:"Coat"},{ar:"قبعة",en:"Hat"},{ar:"كمامة",en:"Mask"}
+      ],
+      "Marvel Superheroes": [
+        {ar:"سبايدر مان",en:"Spider-Man"},{ar:"آيرون مان",en:"Iron Man"},{ar:"كابتن أمريكا",en:"Captain America"},{ar:"ثور",en:"Thor"},{ar:"هالك",en:"Hulk"},
+        {ar:"بلاك ويدو",en:"Black Widow"},{ar:"هوك آي",en:"Hawkeye"},{ar:"دكتور سترينج",en:"Doctor Strange"},{ar:"بلاك بانثر",en:"Black Panther"},{ar:"كابتن مارفل",en:"Captain Marvel"},
+        {ar:"أنت مان",en:"Ant-Man"},{ar:"وُوَسب",en:"Wasp"},{ar:"ستار لورد",en:"Star-Lord"},{ar:"جامورا",en:"Gamora"},{ar:"روكيت",en:"Rocket Raccoon"},
+        {ar:"دراكس",en:"Drax"},{ar:"نيبولا",en:"Nebula"},{ar:"فيجن",en:"Vision"},{ar:"سكارلت ويتش",en:"Scarlet Witch"},{ar:"فالكون",en:"Falcon"},
+        {ar:"وينتر سولجر",en:"Winter Soldier"},{ar:"لوكي",en:"Loki"},{ar:"نيك فيوري",en:"Nick Fury"},{ar:"وونغ",en:"Wong"},{ar:"شوري",en:"Shuri"},
+        {ar:"أوكويي",en:"Okoye"},{ar:"مباكو",en:"M'Baku"},{ar:"جيسيكا جونز",en:"Jessica Jones"},{ar:"ديرديفل",en:"Daredevil"},{ar:"بانشر",en:"Punisher"},
+        {ar:"لوك كيج",en:"Luke Cage"},{ar:"آيرون فيست",en:"Iron Fist"},{ar:"إليكترا",en:"Elektra"},{ar:"سيلفر سورفر",en:"Silver Surfer"},{ar:"كويك سيلفر",en:"Quicksilver"},
+        {ar:"هيلا",en:"Hela"},{ar:"أولترون",en:"Ultron"},{ar:"كينغبين",en:"Kingpin"},{ar:"فينوم",en:"Venom"},{ar:"موربيوس",en:"Morbius"},
+        {ar:"بلايد",en:"Blade"},{ar:"مون نايت",en:"Moon Knight"},{ar:"شي هالك",en:"She-Hulk"},{ar:"غوست رايدر",en:"Ghost Rider"},{ar:"كابتن بريطانيا",en:"Captain Britain"},
+        {ar:"نوفا",en:"Nova"},{ar:"وور ماشين",en:"War Machine"},{ar:"شانغ تشي",en:"Shang-Chi"},{ar:"إيكاريس",en:"Ikaris"},{ar:"سرسي",en:"Sersi"}
+      ],
+      "Countries": [
+        {ar:"مصر",en:"Egypt"},{ar:"الكويت",en:"Kuwait"},{ar:"السعودية",en:"Saudi Arabia"},{ar:"الإمارات",en:"United Arab Emirates"},{ar:"قطر",en:"Qatar"},
+        {ar:"البحرين",en:"Bahrain"},{ar:"عُمان",en:"Oman"},{ar:"العراق",en:"Iraq"},{ar:"سوريا",en:"Syria"},{ar:"لبنان",en:"Lebanon"},
+        {ar:"الأردن",en:"Jordan"},{ar:"فلسطين",en:"Palestine"},{ar:"تركيا",en:"Turkey"},{ar:"إيران",en:"Iran"},{ar:"أفغانستان",en:"Afghanistan"},
+        {ar:"باكستان",en:"Pakistan"},{ar:"الهند",en:"India"},{ar:"الصين",en:"China"},{ar:"اليابان",en:"Japan"},{ar:"كوريا الجنوبية",en:"South Korea"},
+        {ar:"روسيا",en:"Russia"},{ar:"أوكرانيا",en:"Ukraine"},{ar:"ألمانيا",en:"Germany"},{ar:"فرنسا",en:"France"},{ar:"إيطاليا",en:"Italy"},
+        {ar:"إسبانيا",en:"Spain"},{ar:"البرتغال",en:"Portugal"},{ar:"المملكة المتحدة",en:"United Kingdom"},{ar:"الولايات المتحدة",en:"United States"},{ar:"كندا",en:"Canada"},
+        {ar:"المكسيك",en:"Mexico"},{ar:"البرازيل",en:"Brazil"},{ar:"الأرجنتين",en:"Argentina"},{ar:"تشيلي",en:"Chile"},{ar:"جنوب أفريقيا",en:"South Africa"},
+        {ar:"نيجيريا",en:"Nigeria"},{ar:"كينيا",en:"Kenya"},{ar:"إثيوبيا",en:"Ethiopia"},{ar:"المغرب",en:"Morocco"},{ar:"الجزائر",en:"Algeria"},
+        {ar:"تونس",en:"Tunisia"},{ar:"ليبيا",en:"Libya"},{ar:"السودان",en:"Sudan"},{ar:"إريتريا",en:"Eritrea"},{ar:"الصومال",en:"Somalia"},
+        {ar:"ماليزيا",en:"Malaysia"},{ar:"إندونيسيا",en:"Indonesia"},{ar:"سنغافورة",en:"Singapore"},{ar:"أستراليا",en:"Australia"},{ar:"نيوزيلندا",en:"New Zealand"}
+      ],
+      "Food and Drinks": [
+        {ar:"بيتزا",en:"Pizza"},{ar:"هامبرغر",en:"Hamburger"},{ar:"شاورما",en:"Shawarma"},{ar:"كباب",en:"Kebab"},{ar:"فلافل",en:"Falafel"},
+        {ar:"منسف",en:"Mansaf"},{ar:"مقلوبة",en:"Maqluba"},{ar:"برياني",en:"Biryani"},{ar:"كاري",en:"Curry"},{ar:"سوشي",en:"Sushi"},
+        {ar:"نودلز",en:"Noodles"},{ar:"أرز",en:"Rice"},{ar:"خبز",en:"Bread"},{ar:"جبن",en:"Cheese"},{ar:"زبدة",en:"Butter"},
+        {ar:"لبن",en:"Yogurt"},{ar:"حليب",en:"Milk"},{ar:"عصير",en:"Juice"},{ar:"ماء",en:"Water"},{ar:"شاي",en:"Tea"},
+        {ar:"قهوة",en:"Coffee"},{ar:"صودا",en:"Soda"},{ar:"برتقال",en:"Orange"},{ar:"تفاح",en:"Apple"},{ar:"موز",en:"Banana"},
+        {ar:"عنب",en:"Grapes"},{ar:"مانجو",en:"Mango"},{ar:"فراولة",en:"Strawberry"},{ar:"طماطم",en:"Tomato"},{ar:"خيار",en:"Cucumber"},
+        {ar:"باذنجان",en:"Eggplant"},{ar:"بطاطس",en:"Potato"},{ar:"دجاج",en:"Chicken"},{ar:"لحم",en:"Beef"},{ar:"سمك",en:"Fish"},
+        {ar:"جمبري",en:"Shrimp"},{ar:"بيض",en:"Eggs"},{ar:"شوربة",en:"Soup"},{ar:"سلطة",en:"Salad"},{ar:"شوكولاتة",en:"Chocolate"},
+        {ar:"آيس كريم",en:"Ice Cream"},{ar:"كيك",en:"Cake"},{ar:"بسكويت",en:"Cookie"},{ar:"فطيرة",en:"Pie"},{ar:"ورق عنب",en:"Grape Leaves"},
+        {ar:"تبولة",en:"Tabbouleh"},{ar:"حمص",en:"Hummus"},{ar:"بابا غنوج",en:"Baba Ghanoush"},{ar:"موهيتو",en:"Mojito"},{ar:"ليمونادة",en:"Lemonade"}
+      ]
+    };
+
+    // -----------------------------
+    // State
+    // -----------------------------
+    const players = [];
+    let round = null;
+
+    // -----------------------------
+    // Helpers
+    // -----------------------------
+    const $ = sel => document.querySelector(sel);
+    function shuffle(arr){
+      for(let i=arr.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [arr[i],arr[j]]=[arr[j],arr[i]];
+      }
+      return arr;
+    }
+    function encodePayload(obj){
+      const json = JSON.stringify(obj);
+      const b64 = btoa(unescape(encodeURIComponent(json)));
+      return b64;
+    }
+    function decodePayload(b64){
+      try{
+        const json = decodeURIComponent(escape(atob(b64)));
+        return JSON.parse(json);
+      }catch(e){ return null; }
+    }
+    function copyText(txt){
+      navigator.clipboard.writeText(txt).then(()=>{
+        alert("Link copied to clipboard");
+      }).catch(()=>{
+        // fallback
+        const ta = document.createElement("textarea");
+        ta.value = txt; document.body.appendChild(ta);
+        ta.select(); document.execCommand("copy");
+        document.body.removeChild(ta);
+        alert("Link copied");
+      });
+    }
+
+    // -----------------------------
+    // Lobby logic
+    // -----------------------------
+    const categoryEl = $("#category");
+    const impostersEl = $("#imposters");
+    const nicknameEl = $("#nickname");
+    const addBtn = $("#addPlayer");
+    const clearBtn = $("#clearPlayers");
+    const playersListEl = $("#playersList");
+    const countPill = $("#countPill");
+    const startBtn = $("#startGame");
+
+    function refreshPlayersUI(){
+      countPill.textContent = `Players: ${players.length} (min 3, max 16)`;
+      playersListEl.innerHTML = "";
+      players.forEach((name, idx)=>{
+        const row = document.createElement("div");
+        row.className = "player-pill";
+        const n = document.createElement("div");
+        n.className = "name";
+        n.textContent = name;
+        const rm = document.createElement("button");
+        rm.className = "remove";
+        rm.textContent = "Remove";
+        rm.onclick = ()=>{
+          players.splice(idx,1);
+          refreshPlayersUI();
+          validateStart();
+        };
+        row.appendChild(n);
+        row.appendChild(rm);
+        playersListEl.appendChild(row);
+      });
+    }
+
+    function validateStart(){
+      const pCountOk = players.length>=3 && players.length<=16;
+      const imp = Number(impostersEl.value);
+      const impOk = imp>=1 && imp<=3 && imp < players.length;
+      startBtn.disabled = !(pCountOk && impOk);
+    }
+
+    addBtn.onclick = ()=>{
+      const name = nicknameEl.value.trim();
+      if(!name) return;
+      if(players.includes(name)){ alert("Duplicate nickname"); return; }
+      if(players.length>=16){ alert("Max 16 players"); return; }
+      players.push(name);
+      nicknameEl.value = "";
+      refreshPlayersUI();
+      validateStart();
+    };
+
+    nicknameEl.addEventListener("keydown",(e)=>{
+      if(e.key==="Enter"){ addBtn.click(); }
+    });
+
+    impostersEl.addEventListener("input", validateStart);
+    clearBtn.onclick = ()=>{
+      players.length = 0;
+      refreshPlayersUI();
+      validateStart();
+    };
+
+    startBtn.onclick = ()=>{
+      const category = categoryEl.value;
+      const imp = Number(impostersEl.value);
+      startRound(category, imp);
+    };
+
+    // -----------------------------
+    // Round generation
+    // -----------------------------
+    function startRound(category, impCount){
+      const allWords = WORDS[category].slice();
+      shuffle(allWords);
+      const chosen = allWords[Math.floor(Math.random()*allWords.length)];
+      const roundId = Math.random().toString(36).slice(2,8).toUpperCase();
+      // assign roles
+      const indices = Array.from(players.keys());
+      shuffle(indices);
+      const impIndices = indices.slice(0, impCount);
+      const roleMap = new Map();
+      players.forEach((p,i)=>{
+        roleMap.set(p, impIndices.includes(i) ? "IMPOSTER" : "CREW");
+      });
+
+      round = {roundId, category, chosen, roles: roleMap};
+
+      // build result list with per-player link
+      $("#lobby").style.display = "none";
+      $("#results").style.display = "block";
+      $("#rolesTable").style.display = "none";
+      const listEl = $("#resultList");
+      listEl.innerHTML = "";
+      players.forEach(name=>{
+  const role = roleMap.get(name);
+  const payload = {
+    t:"bkasa-card",
+    roundId,
+    nickname:name,
+    role,
+    word: chosen,    // bilingual pair
+    category
+  };
+  const encoded = encodePayload(payload);
+  const url = `${location.origin}${location.pathname}#card=${encoded}`;
+  const item = document.createElement("div");
+  item.className = "result-item";
+  const left = document.createElement("div");
+  // ✅ Only show the player name
+  left.innerHTML = `<strong>${name}</strong>`;
+  const right = document.createElement("div");
+  const btn = document.createElement("button");
+  btn.className = "copy";
+  btn.textContent = "Copy card link";
+  btn.onclick = ()=>copyText(url);
+  right.appendChild(btn);
+  item.appendChild(left);
+  item.appendChild(right);
+  listEl.appendChild(item);
+});
+
+      // prepare roles table data
+      const tbody = $("#rolesBody");
+      tbody.innerHTML = "";
+      players.forEach(name=>{
+        const tr = document.createElement("tr");
+        const role = roleMap.get(name);
+        tr.innerHTML = `
+          <td>${name}</td>
+          <td><span class="${role==='IMPOSTER'?'role-imposter':'role-crew'}">${role}</span></td>
+          <td>${chosen.ar} — ${chosen.en}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Reveal roles and End game
+    $("#revealRoles").onclick = ()=>{
+      const table = $("#rolesTable");
+      table.style.display = table.style.display==="none" ? "table" : "none";
+    };
+    $("#endGame").onclick = ()=>{
+      round = null;
+      players.length = 0;
+      refreshPlayersUI();
+      validateStart();
+      $("#results").style.display = "none";
+      $("#lobby").style.display = "block";
+    };
+
+    // -----------------------------
+    // Card page rendering
+    // -----------------------------
+    function renderCardFromHash(){
+      const hash = location.hash || "";
+      if(!hash.startsWith("#card=")){
+        $("#lobby").style.display = "block";
+        $("#results").style.display = "none";
+        $("#cardPage").style.display = "none";
+        return;
+      }
+      const b64 = hash.replace("#card=","");
+      const data = decodePayload(b64);
+      if(!data || data.t!=="bkasa-card"){
+        alert("Invalid card link");
+        window.location.hash="";
+        window.location.reload();
+        return;
+      }
+      $("#lobby").style.display = "none";
+      $("#results").style.display = "none";
+      $("#cardPage").style.display = "block";
+
+      const meta = `Round ${data.roundId} • ${data.category} • ${data.nickname}`;
+      $("#cardMeta").textContent = meta;
+
+      const badge = document.createElement("div");
+      badge.className = "badge " + (data.role==="IMPOSTER"?"red":"green");
+      badge.textContent = data.role;
+      const roleHost = $("#roleBadge");
+      roleHost.innerHTML = "";
+      roleHost.appendChild(badge);
+
+      const wordArea = $("#wordArea");
+      if(data.role==="IMPOSTER"){
+        wordArea.style.color = "var(--red)";
+        wordArea.textContent = "IMPOSTER";
+      }else{
+        wordArea.style.color = "var(--green)";
+        wordArea.textContent = `${data.word.ar} — ${data.word.en}`;
+      }
+    }
+
+    window.addEventListener("hashchange", renderCardFromHash);
+    renderCardFromHash();
+    refreshPlayersUI();
+    validateStart();
+  </script>
+</body>
+</html>
